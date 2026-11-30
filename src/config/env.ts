@@ -26,7 +26,7 @@ if (!parsed.success) {
     .map((issue) => `  - ${issue.path.join(".")}: ${issue.message}`)
     .join("\n");
   throw new Error(
-    `Invalid environment variables:\n${issues}\nCopy .env.example to .env.local and fill in the values.`,
+    `Invalid environment variables:\n${issues}\nCopy .env.example to .env and fill in the values.`,
   );
 }
 
