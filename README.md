@@ -10,7 +10,7 @@ Requires Node.js 24+ (see `.nvmrc`).
 
 ```bash
 npm install
-cp .env.example .env.local   # then adjust if your backend is not on :4000
+cp .env.example .env         # then adjust if your backend is not on :4000
 npm run dev                  # http://localhost:3000
 ```
 
