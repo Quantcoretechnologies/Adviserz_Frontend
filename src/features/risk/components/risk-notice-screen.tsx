@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { AffixField } from "@/components/ui/affix-field";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
+import { Loader } from "@/components/ui/loader";
 import { ROUTES } from "@/config/routes";
 import { ErrorCode, getErrorMessage, isApiError } from "@/lib/api";
 import { formatInr, trimDecimal } from "@/lib/utils/format";
@@ -71,7 +72,11 @@ export function RiskNoticeScreen() {
     return <FormAlert message={getErrorMessage(notice.error)} />;
   }
   if (!notice.data?.notice || !segments.data) {
-    return <p className="text-muted-foreground">Loading…</p>;
+    return (
+      <div className="flex w-full justify-center py-12">
+        <Loader size="lg" label="Loading the update to your risk limits" />
+      </div>
+    );
   }
   return (
     <div className="flex w-full flex-col gap-4">
@@ -261,12 +266,39 @@ function NoticeForm({
     }),
   });
 
+  /**
+   * Bring the first field with a problem into view and focus it. The fields
+   * can sit far above the button, out of sight, so without this the button
+   * would seem to do nothing.
+   */
+  const focusFirstProblem = (problems: Record<string, string>) => {
+    for (const segment of notice.segments) {
+      for (const field of ["capital", "riskPercent"] as const) {
+        if (!problems[`${segment.segmentId}.${field}`]) continue;
+        const prefix = field === "capital" ? "notice-capital" : "notice-risk";
+        const input = document.getElementById(
+          `${prefix}-${segment.code.toLowerCase()}`,
+        );
+        if (!input) continue;
+        input.scrollIntoView({ block: "center", behavior: "smooth" });
+        input.focus({ preventScroll: true });
+        return;
+      }
+    }
+  };
+
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     setError(null);
     const problems = validate();
     setFieldErrors(problems);
-    if (Object.keys(problems).length > 0) return;
+    if (Object.keys(problems).length > 0) {
+      setError(
+        "Some values need to change before you can accept. The first one is highlighted above.",
+      );
+      focusFirstProblem(problems);
+      return;
+    }
 
     try {
       setBusy(true);
@@ -324,6 +356,7 @@ function NoticeForm({
       delete rest[`${segmentId}.${field}`];
       return rest;
     });
+    setError(null);
   };
 
   return (

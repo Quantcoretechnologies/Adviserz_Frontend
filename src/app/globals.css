@@ -52,6 +52,33 @@
   --font-display: var(--font-bricolage);
   --font-display--font-variation-settings: "opsz" 14, "wdth" 100;
   --font-logo: var(--font-inter);
+
+  /* Loader rings grow out of the dot and settle back (see components/ui/loader.tsx). */
+  --animate-loader-ring: loader-ring 1.8s ease-in-out infinite;
+
+  @keyframes loader-ring {
+    0%,
+    100% {
+      transform: scale(var(--loader-ring-from, 0.5));
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* Endless scroll of a track that holds its content twice (see market-ticker.tsx). */
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 /* Brand gradient used on primary buttons. */

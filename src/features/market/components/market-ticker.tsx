@@ -1,13 +1,53 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import type { MarketQuote } from "@/data/placeholder";
 import { cn } from "@/lib/utils/cn";
 
-/** A row of index quotes across the top of the app. */
+/** Scroll speed: seconds for one quote to pass. */
+const SECONDS_PER_QUOTE = 6;
+
+/**
+ * A row of index quotes across the top of the app, scrolling endlessly
+ * (marquee). The quotes are rendered twice and the track moves by exactly one
+ * copy, so the loop has no visible seam. Hovering pauses it so a quote can be
+ * read; with reduced motion it stays still and can be scrolled by hand.
+ */
 export function MarketTicker({ quotes }: { quotes: MarketQuote[] }) {
+  if (quotes.length === 0) return null;
+  return (
+    <section
+      aria-label="Market indices"
+      className="group w-full overflow-hidden bg-background [mask-image:linear-gradient(to_right,transparent,black_24px,black_calc(100%-48px),transparent)] py-3 pl-6 motion-reduce:overflow-x-auto motion-reduce:[mask-image:none]"
+    >
+      <div
+        className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none"
+        style={
+          {
+            "--marquee-duration": `${quotes.length * SECONDS_PER_QUOTE}s`,
+          } as CSSProperties
+        }
+      >
+        <QuoteList quotes={quotes} />
+        {/* The second copy only completes the loop; screen readers skip it. */}
+        <QuoteList quotes={quotes} hidden className="motion-reduce:hidden" />
+      </div>
+    </section>
+  );
+}
+
+function QuoteList({
+  quotes,
+  hidden = false,
+  className,
+}: {
+  quotes: MarketQuote[];
+  hidden?: boolean;
+  className?: string;
+}) {
   return (
     <ul
-      aria-label="Market indices"
-      className="flex w-full items-center gap-5 overflow-hidden bg-background px-6 py-3"
+      aria-hidden={hidden || undefined}
+      className={cn("flex shrink-0 items-center gap-5 pr-5", className)}
     >
       {quotes.map((quote, index) => (
         <li
@@ -25,7 +65,7 @@ export function MarketTicker({ quotes }: { quotes: MarketQuote[] }) {
 function Quote({ quote }: { quote: MarketQuote }) {
   const up = quote.direction === "up";
   return (
-    <div className="flex items-center gap-2 font-semibold">
+    <div className="-mx-2 flex items-center gap-2 rounded-lg px-2 py-1 font-semibold transition-colors duration-200 hover:bg-surface">
       <div className="flex flex-col">
         <span className="font-display text-sm whitespace-nowrap text-foreground">
           {quote.name}
