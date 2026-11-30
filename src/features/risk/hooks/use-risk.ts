@@ -40,6 +40,20 @@ export function useRiskNotice() {
   });
 }
 
+/**
+ * Ask the server, right now, whether a risk notice is waiting. Used before
+ * opening the notice from an old notification, which may already be handled.
+ */
+export function useCheckRiskNoticePending() {
+  const queryClient = useQueryClient();
+  return async (): Promise<boolean> => {
+    const response = await queryClient.fetchQuery<RiskNoticeResponse, ApiError>(
+      { queryKey: riskKeys.notice, queryFn: riskApi.getNotice, staleTime: 0 },
+    );
+    return response.required;
+  };
+}
+
 export function useAcceptRiskNotice() {
   const queryClient = useQueryClient();
   return useMutation<{ accepted: boolean }, ApiError, AcceptRiskNoticeRequest>({

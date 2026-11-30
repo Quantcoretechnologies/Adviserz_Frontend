@@ -2,6 +2,10 @@
 
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Loader } from "@/components/ui/loader";
+import { ROUTES } from "@/config/routes";
+import { useCheckRiskNoticePending } from "@/features/risk/hooks/use-risk";
 import { cn } from "@/lib/utils/cn";
 import { formatDateTime } from "@/lib/utils/format";
 import type { AppNotification } from "../api/notifications.types";
@@ -30,14 +34,42 @@ export function NotificationPanel({
   const list = useNotificationList(true);
   const markRead = useMarkNotificationsRead();
   const markAllRead = useMarkAllNotificationsRead();
+  const isRiskNoticePending = useCheckRiskNoticePending();
+  /** The notification being checked before it is opened. */
+  const [checkingId, setCheckingId] = useState<string | null>(null);
+  /** Notifications whose action turned out to be done already. */
+  const [doneIds, setDoneIds] = useState<ReadonlySet<string>>(new Set());
 
   const items = list.data?.pages.flatMap((page) => page.items) ?? [];
 
-  const open = (notification: AppNotification) => {
+  /**
+   * Whether the page a notification links to still has something to do.
+   * A risk notice may have been accepted since the notification was sent;
+   * opening it then would only show a loading screen and come straight back.
+   */
+  const stillNeeded = async (link: string): Promise<boolean> => {
+    if (link !== ROUTES.riskNotice) return true;
+    try {
+      return await isRiskNoticePending();
+    } catch {
+      // Could not check: open it, and let that page explain.
+      return true;
+    }
+  };
+
+  const open = async (notification: AppNotification) => {
+    if (checkingId) return;
     if (!notification.readAt) markRead.mutate([notification.id]);
-    if (isAppPath(notification.link)) {
+    if (!isAppPath(notification.link)) return;
+
+    setCheckingId(notification.id);
+    const needed = await stillNeeded(notification.link);
+    setCheckingId(null);
+    if (needed) {
       onClose();
       router.push(notification.link as Route);
+    } else {
+      setDoneIds((current) => new Set(current).add(notification.id));
     }
   };
 
@@ -65,7 +97,9 @@ export function NotificationPanel({
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         {list.isPending ? (
-          <p className="px-4 py-6 text-sm text-subtle">Loading…</p>
+          <div className="flex justify-center px-4 py-6">
+            <Loader size="sm" label="Loading your notifications" />
+          </div>
         ) : list.isError ? (
           <div className="flex flex-col items-start gap-2 px-4 py-6">
             <p className="text-sm text-subtle">
@@ -89,8 +123,10 @@ export function NotificationPanel({
               <li key={notification.id}>
                 <button
                   type="button"
-                  onClick={() => open(notification)}
-                  className="flex w-full cursor-pointer gap-3 px-4 py-3 text-left hover:bg-surface"
+                  onClick={() => void open(notification)}
+                  aria-busy={checkingId === notification.id || undefined}
+                  disabled={checkingId !== null}
+                  className="flex w-full cursor-pointer gap-3 px-4 py-3 text-left hover:bg-surface disabled:cursor-wait"
                 >
                   <span
                     aria-hidden
@@ -120,7 +156,23 @@ export function NotificationPanel({
                     >
                       {formatDateTime(notification.createdAt)}
                     </time>
+                    {doneIds.has(notification.id) ? (
+                      <span
+                        role="status"
+                        className="text-xs font-semibold text-positive"
+                      >
+                        Already done. You have accepted these limits, so there
+                        is nothing more to review.
+                      </span>
+                    ) : null}
                   </span>
+                  {checkingId === notification.id ? (
+                    <Loader
+                      size="sm"
+                      label="Checking"
+                      className="ml-auto size-6 self-center"
+                    />
+                  ) : null}
                 </button>
               </li>
             ))}
