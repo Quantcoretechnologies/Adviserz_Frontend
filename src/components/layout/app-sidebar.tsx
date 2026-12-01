@@ -32,7 +32,7 @@ export function AppSidebar({
   return (
     <aside
       className={cn(
-        "w-[272px] shrink-0 flex-col border-r border-hairline bg-background",
+        "w-68 shrink-0 flex-col border-r border-hairline bg-background",
         className,
       )}
     >
@@ -41,7 +41,6 @@ export function AppSidebar({
           <Logo tone="dark" className="h-10" />
         </Link>
       </div>
-
       <nav aria-label="Main" className="flex flex-col overflow-y-auto p-6">
         <ul className="flex flex-col gap-4">
           {APP_NAV.map((item) => (

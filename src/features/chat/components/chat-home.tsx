@@ -23,9 +23,9 @@ export function ChatHome() {
     <div className="flex w-full flex-1 flex-col">
       <MarketTicker quotes={PLACEHOLDER_MARKET_QUOTES} />
 
-      <div className="flex w-full flex-1 flex-col items-center gap-6 px-6 py-[100px]">
+      <div className="flex w-full flex-1 flex-col items-center gap-6 px-6 py-25">
         <div className="flex w-full flex-col items-center gap-2 text-center font-semibold">
-          <h1 className="max-w-[820px] font-display text-[32px] leading-[1.2] text-foreground sm:text-[46px]">
+          <h1 className="max-w-205 font-display text-[32px] leading-[1.2] text-foreground sm:text-[46px]">
             {greeting}
             {firstName ? `, ${firstName}` : ""}! 👋
             <br />
@@ -37,7 +37,7 @@ export function ChatHome() {
           </p>
         </div>
 
-        <ul className="grid w-full max-w-[830px] grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
+        <ul className="grid w-full max-w-207.5 grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
           {PLACEHOLDER_PROMPT_SUGGESTIONS.map((suggestion) => (
             <li key={suggestion.title}>
               <SuggestionCard
@@ -48,7 +48,7 @@ export function ChatHome() {
           ))}
         </ul>
 
-        <div className="w-full max-w-[830px]">
+        <div className="w-full max-w-207.5">
           <ChatComposer
             value={message}
             onChange={setMessage}

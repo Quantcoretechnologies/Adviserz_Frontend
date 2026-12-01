@@ -17,7 +17,7 @@ export function MarketTicker({ quotes }: { quotes: MarketQuote[] }) {
   return (
     <section
       aria-label="Market indices"
-      className="group w-full overflow-hidden bg-background [mask-image:linear-gradient(to_right,transparent,black_24px,black_calc(100%-48px),transparent)] py-3 pl-6 motion-reduce:overflow-x-auto motion-reduce:[mask-image:none]"
+      className="group w-full overflow-hidden bg-background mask-[linear-gradient(to_right,transparent,black_24px,black_calc(100%-48px),transparent)] py-3 pl-6 motion-reduce:overflow-x-auto motion-reduce:mask-none"
     >
       <div
         className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none"
@@ -55,7 +55,7 @@ function QuoteList({
           className="flex shrink-0 items-center gap-5"
         >
           <Quote quote={quote} />
-          <span aria-hidden className="h-[39px] w-px shrink-0 bg-divider" />
+          <span aria-hidden className="h-9.75 w-px shrink-0 bg-divider" />
         </li>
       ))}
     </ul>

@@ -47,7 +47,7 @@ export function PoliciesStep({ state, progress, onBack, onDone }: StepProps) {
         {state.policies.map((policy) => (
           <section
             key={policy.id}
-            className="flex w-full flex-col gap-3 rounded-xl bg-surface-subtle px-4 py-[18px]"
+            className="flex w-full flex-col gap-3 rounded-xl bg-surface-subtle px-4 py-4.5"
           >
             <div className="flex flex-col gap-1 text-base font-semibold">
               <h2 className="font-display text-foreground">{policy.title}</h2>

@@ -370,7 +370,7 @@ function NoticeForm({
           <span className="rounded-[34px] bg-brand-gradient-badge px-4 py-2 text-base tracking-[-0.24px]">
             <span className="text-brand-gradient">Action needed</span>
           </span>
-          <h1 className="max-w-[512px] font-display text-[36px] leading-[1.2] text-foreground sm:text-[47px]">
+          <h1 className="max-w-lg font-display text-[36px] leading-[1.2] text-foreground sm:text-[47px]">
             {notice.title}
           </h1>
         </header>
@@ -455,7 +455,7 @@ function SegmentChanges({
 
       {segment.bandChanges.length > 0 ? (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[420px] text-left text-sm">
+          <table className="w-full min-w-105 text-left text-sm">
             <caption className="pb-2 text-left font-semibold text-foreground">
               What changed (minimum / suggested / maximum)
             </caption>

@@ -40,7 +40,7 @@ export function ChatComposer({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex h-[151px] w-full flex-col justify-between rounded-xl border border-primary bg-background px-4 py-[18px]"
+      className="flex h-37.75 w-full flex-col justify-between rounded-xl border border-primary bg-background px-4 py-4.5"
     >
       <label htmlFor="chat-message" className="sr-only">
         Message

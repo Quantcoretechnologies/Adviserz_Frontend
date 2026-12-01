@@ -28,7 +28,7 @@ export function OptionCard({
       disabled={disabled}
       onClick={onSelect}
       className={cn(
-        "flex w-full cursor-pointer flex-col items-start gap-1 rounded-xl border px-4 py-[18px] text-left text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+        "flex w-full cursor-pointer flex-col items-start gap-1 rounded-xl border px-4 py-4.5 text-left text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60",
         selected
           ? "border-primary bg-brand-gradient-soft"
           : "border-transparent bg-surface-subtle",

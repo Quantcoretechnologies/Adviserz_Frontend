@@ -32,7 +32,7 @@ export function UserMenu({ name, subtitle, items }: UserMenuProps) {
         <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-surface">
           <Image src="/icons/app/user.svg" alt="" width={24} height={24} />
         </span>
-        <span className="flex flex-col gap-[3px] font-semibold">
+        <span className="flex flex-col gap-0.75 font-semibold">
           <span className="font-display text-base text-foreground">{name}</span>
           <span className="text-sm tracking-[-0.21px] text-subtle">
             {subtitle}

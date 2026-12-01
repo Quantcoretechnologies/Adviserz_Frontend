@@ -271,7 +271,7 @@ function StaffList({
               className="flex flex-wrap items-center gap-x-6 gap-y-3 py-4 first:pt-0 last:pb-0"
             >
               <div className="flex min-w-0 flex-1 basis-64 flex-col gap-1">
-                <p className="font-display text-lg leading-6 font-semibold break-words text-foreground">
+                <p className="font-display text-lg leading-6 font-semibold wrap-break-word text-foreground">
                   {person.fullName}
                 </p>
                 <p className="text-sm break-all text-muted-foreground">
@@ -284,7 +284,7 @@ function StaffList({
                   {" · "}Last sign-in: {formatDate(person.lastLoginAt)}
                 </p>
                 {person.status === "disabled" && person.blockedReason ? (
-                  <p className="text-sm break-words text-destructive">
+                  <p className="text-sm wrap-break-word text-destructive">
                     Blocked: {person.blockedReason}
                   </p>
                 ) : null}
@@ -369,7 +369,7 @@ function TreeBranch({
     <li className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-hairline px-4 py-3">
         <div className="flex min-w-0 flex-1 basis-56 flex-col">
-          <p className="font-display text-base font-semibold break-words text-foreground">
+          <p className="font-display text-base font-semibold wrap-break-word text-foreground">
             {node.fullName}
           </p>
           <p className="text-sm break-all text-muted-foreground">

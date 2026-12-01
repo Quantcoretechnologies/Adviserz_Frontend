@@ -42,7 +42,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <div className="flex min-w-0 flex-1 flex-col">
           {data ? <AdminTopbar admin={data.admin} /> : null}
           <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-            <div className="mx-auto flex w-full max-w-[1168px] flex-col gap-6 p-6 lg:p-8">
+            <div className="mx-auto flex w-full max-w-292 flex-col gap-6 p-6 lg:p-8">
               {children}
             </div>
           </main>

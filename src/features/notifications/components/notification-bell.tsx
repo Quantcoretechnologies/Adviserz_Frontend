@@ -39,7 +39,7 @@ export function NotificationBell() {
         {unread > 0 ? (
           <span
             aria-hidden
-            className="absolute top-[11px] right-[13px] size-2 rounded-full bg-negative"
+            className="absolute top-2.75 right-3.25 size-2 rounded-full bg-negative"
           />
         ) : null}
       </button>
