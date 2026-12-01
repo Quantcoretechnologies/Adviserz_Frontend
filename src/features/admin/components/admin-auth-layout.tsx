@@ -8,7 +8,7 @@ import { Logo } from "@/components/brand/logo";
 export function AdminAuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh w-full flex-col items-center justify-center bg-surface-subtle p-6">
-      <main className="flex w-full max-w-[561px] flex-col gap-8 rounded-3xl border border-hairline bg-background p-8 sm:p-12">
+      <main className="flex w-full max-w-140.25 flex-col gap-8 rounded-3xl border border-hairline bg-background p-8 sm:p-12">
         <div className="flex items-center justify-between gap-4">
           <Logo tone="dark" className="h-10" />
           <span className="rounded-md bg-brand-gradient-badge px-2 py-1 text-sm leading-none font-semibold text-primary">

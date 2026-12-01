@@ -50,7 +50,7 @@ export function ShowcasePanel({ className }: { className?: string }) {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
       className={cn(
-        "relative flex-col justify-between overflow-clip rounded-[32px] p-10",
+        "relative flex-col justify-between overflow-clip rounded-4xl p-10",
         className,
       )}
       style={{ backgroundImage: PANEL_GRADIENT }}
@@ -71,14 +71,14 @@ export function ShowcasePanel({ className }: { className?: string }) {
       </div>
       <div
         aria-hidden
-        className="absolute inset-x-0 top-0 h-[416px] bg-linear-to-t from-[rgba(0,1,3,0)] to-[#000103]"
+        className="absolute inset-x-0 top-0 h-104 bg-linear-to-t from-[rgba(0,1,3,0)] to-[#000103]"
       />
       <div
         aria-hidden
-        className="absolute inset-x-0 -bottom-7 h-[416px] bg-linear-to-b from-[rgba(0,1,3,0)] to-[#000103]"
+        className="absolute inset-x-0 -bottom-7 h-104 bg-linear-to-b from-[rgba(0,1,3,0)] to-[#000103]"
       />
 
-      <Logo className="relative h-[60px] pl-[9px]" />
+      <Logo className="relative h-15 pl-2.25" />
 
       <div className="relative flex w-full flex-col items-center gap-4">
         <div
@@ -88,7 +88,7 @@ export function ShowcasePanel({ className }: { className?: string }) {
             if (event.key === "ArrowRight") goToWithFocus(activeIndex + 1);
             if (event.key === "ArrowLeft") goToWithFocus(activeIndex - 1);
           }}
-          className="flex h-3 items-center gap-[5px]"
+          className="flex h-3 items-center gap-1.25"
         >
           {SHOWCASE_SLIDES.map((slide, index) => {
             const active = index === activeIndex;
@@ -106,7 +106,7 @@ export function ShowcasePanel({ className }: { className?: string }) {
                 onClick={() => goTo(index)}
                 className={cn(
                   "h-3 cursor-pointer rounded-full transition-[width,background-color] duration-500 ease-out motion-reduce:transition-none",
-                  active ? "w-[21px] bg-white" : "w-3 bg-white/[0.42]",
+                  active ? "w-5.25 bg-white" : "w-3 bg-white/42",
                 )}
               />
             );
@@ -125,7 +125,7 @@ export function ShowcasePanel({ className }: { className?: string }) {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${SLIDE_COUNT}`}
                 aria-hidden={index !== activeIndex}
-                className="flex w-full shrink-0 flex-col gap-[7px] font-semibold text-white"
+                className="flex w-full shrink-0 flex-col gap-1.75 font-semibold text-white"
               >
                 <p
                   className={cn(
@@ -137,7 +137,7 @@ export function ShowcasePanel({ className }: { className?: string }) {
                 </p>
                 <p
                   className={cn(
-                    "text-lg leading-[30px] tracking-[-0.3px] xl:text-xl",
+                    "text-lg leading-7.5 tracking-[-0.3px] xl:text-xl",
                     slide.descriptionClassName,
                   )}
                 >

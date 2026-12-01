@@ -138,11 +138,11 @@ export function RolesScreen() {
                 className="flex flex-wrap items-center gap-x-6 gap-y-3 py-4 first:pt-0 last:pb-0"
               >
                 <div className="flex min-w-0 flex-1 basis-64 flex-col gap-1">
-                  <p className="font-display text-lg leading-6 font-semibold break-words text-foreground">
+                  <p className="font-display text-lg leading-6 font-semibold wrap-break-word text-foreground">
                     {role.name}
                   </p>
                   {role.description ? (
-                    <p className="text-sm break-words text-muted-foreground">
+                    <p className="text-sm wrap-break-word text-muted-foreground">
                       {role.description}
                     </p>
                   ) : null}

@@ -31,7 +31,7 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        "flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl px-4 py-[18px] font-semibold transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60",
+        "flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl px-4 py-4.5 font-semibold transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60",
         variants[variant],
         className,
       )}

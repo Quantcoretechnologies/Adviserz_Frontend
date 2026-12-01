@@ -31,7 +31,7 @@ export function AdminSidebar({ className }: { className?: string }) {
   return (
     <aside
       className={cn(
-        "w-[272px] shrink-0 flex-col border-r border-hairline bg-background",
+        "w-68 shrink-0 flex-col border-r border-hairline bg-background",
         className,
       )}
     >

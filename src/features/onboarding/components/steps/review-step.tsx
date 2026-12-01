@@ -69,7 +69,7 @@ function ReviewItem({
   children: ReactNode;
 }) {
   return (
-    <div className="flex w-full flex-col gap-1 rounded-xl bg-surface-subtle px-4 py-[18px]">
+    <div className="flex w-full flex-col gap-1 rounded-xl bg-surface-subtle px-4 py-4.5">
       <dt className="font-display text-foreground">{label}</dt>
       <dd className="tracking-[-0.24px] text-muted-foreground">{children}</dd>
     </div>

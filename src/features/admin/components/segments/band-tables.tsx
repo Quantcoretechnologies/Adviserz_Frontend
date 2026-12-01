@@ -19,7 +19,7 @@ export function DataTable({
 }) {
   return (
     <div className={cn("overflow-x-auto", className)}>
-      <table className="w-full min-w-[560px] text-left text-base tracking-[-0.24px]">
+      <table className="w-full min-w-140 text-left text-base tracking-[-0.24px]">
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead>
           <tr className="border-b border-hairline text-sm text-muted-foreground">

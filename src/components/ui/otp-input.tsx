@@ -85,13 +85,10 @@ export function OtpInput({
     <div
       role="group"
       aria-labelledby={`${id}-label`}
-      className="flex w-full gap-[22px]"
+      className="flex w-full gap-5.5"
     >
       {groups.map((indexes) => (
-        <div
-          key={indexes[0]}
-          className="flex w-full max-w-[195px] min-w-0 gap-3"
-        >
+        <div key={indexes[0]} className="flex w-full max-w-48.75 min-w-0 gap-3">
           {indexes.map((index) => (
             <input
               key={index}

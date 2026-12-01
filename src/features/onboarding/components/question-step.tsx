@@ -53,7 +53,7 @@ export function QuestionStep({
             Questions {progress.current}/{progress.total}
           </span>
         </span>
-        <h1 className="max-w-[512px] font-display text-[36px] leading-[1.2] text-foreground sm:text-[47px]">
+        <h1 className="max-w-lg font-display text-[36px] leading-[1.2] text-foreground sm:text-[47px]">
           {title}
         </h1>
         <p className="text-lg tracking-[-0.27px] text-muted-foreground">
@@ -69,7 +69,7 @@ export function QuestionStep({
         {onBack ? (
           <Button
             variant="ghost"
-            className="w-auto px-[17px]"
+            className="w-auto px-4.25"
             onClick={onBack}
             disabled={submitting}
           >
